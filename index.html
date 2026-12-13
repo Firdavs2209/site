@@ -3067,6 +3067,8 @@ html body #home .actions .btn:nth-child(5)::after{content:"Pedagogik va metodik 
 <style id="axiomatrix-cycle-circle">
 /* Shior (bosh sahifa) */
 .hx-slogan{margin:-.35rem 0 0;font:italic 600 clamp(1.05rem,2vw,1.4rem)/1.45 var(--serif);color:var(--gold);letter-spacing:.01em}
+.hx-slogan span{color:var(--ink)}
+.hx-slogan b{font-weight:800;color:var(--blue);background:linear-gradient(100deg,var(--blue),#0ea5e9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (max-width:900px){.hx-slogan{text-align:center;align-self:center}}
 /* O‘quv sikli — doiraviy model */
 html body .mx-flow{display:block;position:relative;container-type:inline-size;width:min(100%,560px);aspect-ratio:1;margin:0 auto;padding:0;gap:0}
@@ -3103,7 +3105,7 @@ if(!title||!actions)return;
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 /* HERO */
 var hero=E('div','hx-hero'),left=E('div','hx-left'),art=E('div','hx-art');
-[eb,title,E('p','hx-slogan','Matematika — tafakkur.<br>Metodika — mahorat.<br>Sun’iy intellekt — imkoniyat.'),sub].forEach(function(n){if(n)left.appendChild(n)});
+[eb,title,E('p','hx-slogan','<span>Matematika —</span> <b>tafakkur.</b><br><span>Metodika —</span> <b>mahorat.</b><br><span>Sun’iy intellekt —</span> <b>imkoniyat.</b>'),sub].forEach(function(n){if(n)left.appendChild(n)});
 left.appendChild(E('p','hx-tag','<span>Matematika</span><span>Metodika</span><span>Sun’iy intellekt</span>'));
 if(name)left.appendChild(name);
 var cta=E('div','hx-cta','<button type="button" class="p" data-go="maruza">Ma’ruzalarni boshlash</button><button type="button" class="s" data-go="metod">Metodik markaz</button>');
