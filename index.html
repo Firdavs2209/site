@@ -2578,10 +2578,10 @@ function countUp(el,to,suffix){
   (function f(t){var k=Math.min(1,(t-t0)/d), v=Math.round(to*(1-Math.pow(1-k,3))); el.innerHTML=fmt(v)+(s?'<small>'+s+'</small>':''); if(k<1) requestAnimationFrame(f);})(t0);
 }
 var seen=false;
-function runStatic(){ [].forEach.call(stats.querySelectorAll('.mx-stat.on .n'),function(n){countUp(n,+n.getAttribute('data-n'));}); }
+function runStatic(){ [].forEach.call(stats.querySelectorAll('.mx-stat.on .n'),function(n){var v=+n.getAttribute('data-n'); if(isFinite(v)&&n.hasAttribute('data-n')) countUp(n,v); else n.textContent='—';}); }
 function setLive(id,val,suffix){
   var box=$('#'+id,stats), n=$('.n',box);
-  if(val==null){box.classList.remove('on'); n.textContent='—'; return;}
+  if(val==null||typeof val==='number'&&!isFinite(val)){box.classList.remove('on'); n.textContent='—'; return;}
   box.classList.add('on'); countUp(n,val,suffix);
 }
 function topicBars(rows){
@@ -2598,6 +2598,7 @@ async function loadLive(){
   try{ /* 1) ixtiyoriy public_stats() RPC (RLS ni buzmaydi) */
     var r=await cl.rpc('public_stats'); if(!r.error&&r.data){var d=Array.isArray(r.data)?r.data[0]:r.data; if(d){users=d.users!=null?+d.users:null; tests=d.tests!=null?+d.tests:null; att=d.attempts!=null?+d.attempts:null; avg=d.avg_percent!=null?Math.round(+d.avg_percent):null;}}
   }catch(e){}
+  function okn(v){return (typeof v==='number'&&isFinite(v))?v:null;} users=okn(users);tests=okn(tests);att=okn(att);avg=okn(avg);
   try{ if(users==null){var a=await cl.from('profiles').select('id',{count:'exact',head:true}); if(!a.error&&a.count!=null){var b=await cl.from('profiles').select('id',{count:'exact',head:true}).eq('role','admin'); users=Math.max(a.count-((!b.error&&b.count)||0),0);}} }catch(e){}
   try{ if(tests==null){var t=await cl.from('tests').select('id',{count:'exact',head:true}).eq('is_active',true); if(!t.error&&t.count!=null) tests=t.count;} }catch(e){}
   try{
@@ -2613,6 +2614,7 @@ async function loadLive(){
       }
     }
   }catch(e){}
+  users=okn(users);tests=okn(tests);att=okn(att);avg=okn(avg);
   setLive('mxs-users',users); setLive('mxs-tests',tests); setLive('mxs-att',att); setLive('mxs-avg',avg,'%'); topicBars(rows);
   loading=false;
 }
