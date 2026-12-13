@@ -3099,6 +3099,33 @@ html body #home .hx-left .name em{background-image:linear-gradient(90deg,#6a1fc9
 :root[data-theme=dark] #home .hx-left .name b{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)}
 :root[data-theme=dark] #home .hx-left .name em{background-image:linear-gradient(90deg,#b58cff,#f472b6)}
 </style>
+<style id="axiomatrix-slogan-colors">
+/* Sahifadagi boshqa sarlavhalar va yorliqlar — shior gradiyent ranglarida */
+.sgx{width:fit-content;max-width:100%;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.sgx1{background-image:linear-gradient(90deg,#0a35d8,#0a7bd0)!important}
+.sgx2{background-image:linear-gradient(90deg,#6a1fc9,#c2308f)!important}
+.sgx3{background-image:linear-gradient(90deg,#0a7f86,#0a6fe0)!important}
+.page-title.sgx{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff)}
+:root[data-theme=dark] .sgx1{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)!important}
+:root[data-theme=dark] .sgx2{background-image:linear-gradient(90deg,#b58cff,#f472b6)!important}
+:root[data-theme=dark] .sgx3{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)!important}
+:root[data-theme=dark] .page-title.sgx{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sgx1{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)!important}:root:not([data-theme=light]) .sgx2{background-image:linear-gradient(90deg,#b58cff,#f472b6)!important}:root:not([data-theme=light]) .sgx3{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)!important}:root:not([data-theme=light]) .page-title.sgx{filter:none}}
+</style>
+<script id="axiomatrix-slogan-colors-js">
+(function(){
+ var SEL='.page:not(#test) .page-title,.mx-tag,.hx-left .mf-eyebrow,.mx-panel h3,.mx-bl h3,.mx-detail h4,.mx-pr h4,.page:not(#test) .mk-tag,.page:not(#test) h2:not(.page-title):not(.sg),.page:not(#test) h3,.page:not(#test) h4,.page:not(#test) h5';
+ function apply(){var n=0;[].forEach.call(document.querySelectorAll(SEL),function(e){
+  if(e.tagName==='H2'&&e.closest('.mx-h'))return;
+  if(!e.classList.contains('sgx')){e.classList.add('sgx','sgx'+(n%3+1));
+   var cs=getComputedStyle(e),pt=getComputedStyle(e.parentNode).textAlign;
+   if(cs.textAlign==='center'||pt==='center'){e.style.marginLeft='auto';e.style.marginRight='auto';}}
+  n++;});}
+ apply();document.addEventListener('DOMContentLoaded',apply);
+ [300,1200,3000].forEach(function(t){setTimeout(apply,t)});
+ try{new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
 <style id="axiomatrix-cycle-circle">
 /* Shior (bosh sahifa) */
 .hx-slogan{margin:.3rem 0 .4rem;padding:0;display:flex;flex-direction:column;gap:.15rem;font:italic 800 clamp(1.6rem,3.5vw,2.6rem)/1.25 var(--serif);letter-spacing:0;width:fit-content;max-width:100%}
