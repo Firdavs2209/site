@@ -2522,7 +2522,7 @@ var STAGES=[
  ['↻','Refleksiya','Tahlil va xulosa','Xatolar tahlil qilinadi, yangi maqsadlar qo‘yiladi va sikl yuqori darajada takrorlanadi.','Men nimani o‘rgandim va keyingi qadam nima?','test','NATIJALARNI KO‘RISH']];
 var cyc=E('section','mx-sec mx-rv'); cyc.id='mx-cycle';
 cyc.innerHTML='<div class="mx-h"><div><span class="mx-tag">Metodika</span><h2>O‘quv sikli: <i>6 bosqich</i></h2></div><p>Muammoli o‘qitish va faol o‘rganish tamoyiliga asoslangan ketma-ketlik. Bosqichni tanlang.</p></div>'+
-'<div class="mx-card mx-cycle"><div class="mx-flow" id="mx-flow">'+'<svg class="mx-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33"/></svg><div class="mx-hub"><strong>AXIOMATRIX</strong><em>O‘QUV SIKLI</em><span>6 bosqich</span></div>'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+s[1]+'</span></button>';}).join('')+'</div>'+'<div class="mx-pills" id="mx-pills">'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'. '+s[1]+'</button>';}).join('')+'</div>'+
+'<div class="mx-card mx-cycle"><div class="mx-flow" id="mx-flow">'+'<svg class="mx-cring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33"/></svg><div class="mx-hub"><strong>AXIOMATRIX</strong><em>O‘QUV SIKLI</em><span>6 bosqich</span></div>'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+s[1]+'</span></button>';}).join('')+'</div>'+'<div class="mx-pills" id="mx-pills">'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'. '+s[1]+'</button>';}).join('')+'</div>'+
 '<div class="mx-detail" aria-live="polite"><div><h4 id="mx-dt"></h4><p id="mx-dp"></p><span class="q" id="mx-dq"></span></div><button type="button" class="mx-go" id="mx-dg"></button></div></div>';
 /* ---------- 3. BLOOM ---------- */
 var BL=[
@@ -3057,15 +3057,22 @@ html body #home .actions .btn:nth-child(3)::after{content:"Sun’iy intellekt"}
 html body #home .actions .btn:nth-child(4)::after{content:"Diagnostika va baholash"}
 html body #home .actions .btn:nth-child(5)::after{content:"Pedagogik va metodik resurslar"}
 </style>
+<style id="axiomatrix-soft-bg">
+/* Och rejim: tiniq oq fon + yumshoq havorang/binafsha gradiyent */
+:root[data-theme=light]{--bg:#fcfcfc}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fcfcfc}}
+:root[data-theme=light] html body .bg,:root[data-theme=light] .bg{background:radial-gradient(70rem 42rem at 50% -12%,#e5f6fe,transparent 68%),radial-gradient(55rem 42rem at -5% 45%,#f0f4ff,transparent 62%),radial-gradient(65rem 44rem at 65% 118%,#e5eaf9,transparent 66%),#fcfcfc;-webkit-mask:none;mask:none;opacity:1}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .bg{background:radial-gradient(70rem 42rem at 50% -12%,#e5f6fe,transparent 68%),radial-gradient(55rem 42rem at -5% 45%,#f0f4ff,transparent 62%),radial-gradient(65rem 44rem at 65% 118%,#e5eaf9,transparent 66%),#fcfcfc;-webkit-mask:none;mask:none;opacity:1}}
+</style>
 <style id="axiomatrix-cycle-circle">
 /* Shior (bosh sahifa) */
-.hx-slogan{margin:-.35rem 0 0;font:italic 600 clamp(1.15rem,2.2vw,1.6rem)/1.3 var(--serif);color:var(--gold);letter-spacing:.01em}
+.hx-slogan{margin:-.35rem 0 0;font:italic 600 clamp(1.05rem,2vw,1.4rem)/1.45 var(--serif);color:var(--gold);letter-spacing:.01em}
 @media (max-width:900px){.hx-slogan{text-align:center;align-self:center}}
 /* O‘quv sikli — doiraviy model */
 html body .mx-flow{display:block;position:relative;container-type:inline-size;width:min(100%,560px);aspect-ratio:1;margin:0 auto;padding:0;gap:0}
 html body .mx-flow::before,html body .mx-flow::after{display:none}
-.mx-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mx-ring circle{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round}
+.mx-cring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mx-cring circle{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round}
 .mx-hub{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg2);border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw;box-shadow:0 8px 30px -14px rgba(0,0,0,.35)}
 .mx-hub strong{font:700 4.6cqw/1 var(--serif);color:var(--ink);letter-spacing:.01em}
 .mx-hub em{font:600 3cqw/1 var(--sans,var(--mf-font));font-style:normal;color:var(--gold);letter-spacing:.06em}
@@ -3096,7 +3103,7 @@ if(!title||!actions)return;
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 /* HERO */
 var hero=E('div','hx-hero'),left=E('div','hx-left'),art=E('div','hx-art');
-[eb,title,E('p','hx-slogan','Matematika — tafakkur.'),sub].forEach(function(n){if(n)left.appendChild(n)});
+[eb,title,E('p','hx-slogan','Matematika — tafakkur.<br>Metodika — mahorat.<br>Sun’iy intellekt — imkoniyat.'),sub].forEach(function(n){if(n)left.appendChild(n)});
 left.appendChild(E('p','hx-tag','<span>Matematika</span><span>Metodika</span><span>Sun’iy intellekt</span>'));
 if(name)left.appendChild(name);
 var cta=E('div','hx-cta','<button type="button" class="p" data-go="maruza">Ma’ruzalarni boshlash</button><button type="button" class="s" data-go="metod">Metodik markaz</button>');
