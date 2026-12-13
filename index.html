@@ -3031,6 +3031,15 @@ html body .mk-card:hover,html body .ai-tile:hover{border-color:var(--gold);trans
 :root{--ok:#1f8a5b;--soft:#ebe8dd}
 :root[data-theme=dark]{--ok:#4cc38a;--soft:#0e1830}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ok:#4cc38a;--soft:#0e1830}}
+
+/* ===== 5-QAVAT: FUNKSIYA GRAFIGI STUDIYASI ===== */
+.fg .nl-cv{cursor:crosshair;touch-action:none}
+.fg .nl-cv canvas{position:absolute;inset:0}
+.fg-zoom{position:absolute;right:.8rem;top:.8rem;display:flex;gap:.4rem;z-index:2}
+.fg-zoom button{width:2.2rem;height:2.2rem;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font:700 1.1rem var(--sans)}
+.fg-zoom button:hover{border-color:var(--gold)}
+.fg-info{padding:.7rem 1rem;border:1px dashed var(--gold);border-radius:12px;font:500 .93rem/1.6 var(--sans);min-height:4.2rem;color:var(--ink)}
+.fg-info b{color:var(--gold)}
 </style>
 <script id="axiomatrix-ref-hero">
 (function(){'use strict';
@@ -3231,6 +3240,101 @@ function loop(ts){requestAnimationFrame(loop);if(!vis||!playing||!home.classList
   render()}
 if(reduce){play.textContent='▶ Ijro etish'}
 build();requestAnimationFrame(loop);
+})();
+</script>
+<script id="axiomatrix-fg">
+(function(){'use strict';
+var home=document.getElementById('home'),pf=home&&home.querySelector('.pf');if(!home||!pf)return;
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function f2(x){return (Math.round(x*100)/100).toString().replace('-','−')}
+function sg(x,first){var s=f2(Math.abs(x));return first?(x<0?'−':'')+s:(x<0?' − ':' + ')+s}
+var F={
+ lin:{n:'Chiziqli',p:[['k','k (qiyalik)',-10,10,2,.5],['m','m (kesma)',-10,10,1,.5]],
+  fn:function(v,x){return v.k*x+v.m},
+  fs:function(v){return 'y = '+f2(v.k)+'x '+sg(v.m)},
+  in:function(v){return v.k===0?'Doimiy funksiya.':'Qiyalik <b>k = '+f2(v.k)+'</b>: funksiya '+(v.k>0?'o‘suvchi':'kamayuvchi')+'. Ildiz: <b>x = '+f2(-v.m/v.k)+'</b>, Oy bilan kesishish: <b>(0; '+f2(v.m)+')</b>.'}},
+ quad:{n:'Kvadrat',p:[['a','a',-5,5,1,.5],['b','b',-10,10,-2,.5],['c','c',-10,10,-3,.5]],
+  fn:function(v,x){return v.a*x*x+v.b*x+v.c},
+  fs:function(v){return 'y = '+f2(v.a)+'x² '+sg(v.b)+'x '+sg(v.c)},
+  in:function(v){if(!v.a)return 'a = 0 bo‘lganda funksiya chiziqli.';var D=v.b*v.b-4*v.a*v.c,x0=-v.b/(2*v.a),y0=v.a*x0*x0+v.b*x0+v.c;
+   var r=D>0?'ikki ildiz: <b>x₁ = '+f2((-v.b-Math.sqrt(D))/(2*v.a))+'</b>, <b>x₂ = '+f2((-v.b+Math.sqrt(D))/(2*v.a))+'</b>':D===0?'bitta ildiz: <b>x = '+f2(x0)+'</b>':'haqiqiy ildiz yo‘q';
+   return 'D = b² − 4ac = <b>'+f2(D)+'</b>: '+r+'. Uchi: <b>('+f2(x0)+'; '+f2(y0)+')</b>, shoxlari '+(v.a>0?'yuqoriga':'pastga')+'.'}},
+ sin:{n:'Sinus',p:[['A','A (amplituda)',-5,5,2,.5],['B','B (chastota)',.5,4,1,.5],['C','C (faza)',-3.1,3.1,0,.1],['D','D (siljish)',-5,5,0,.5]],
+  fn:function(v,x){return v.A*Math.sin(v.B*x+v.C)+v.D},
+  fs:function(v){return 'y = '+f2(v.A)+'·sin('+f2(v.B)+'x '+sg(v.C)+') '+sg(v.D)},
+  in:function(v){return 'Davr <b>T = 2π/B ≈ '+f2(2*Math.PI/v.B)+'</b>, amplituda <b>|A| = '+f2(Math.abs(v.A))+'</b>, qiymatlar to‘plami <b>['+f2(v.D-Math.abs(v.A))+'; '+f2(v.D+Math.abs(v.A))+']</b>.'}},
+ exp:{n:'Ko‘rsatkichli',p:[['a','a',-5,5,1,.5],['b','b (asos)',.2,3,2,.1]],
+  fn:function(v,x){return v.a*Math.pow(v.b,x)},
+  fs:function(v){return 'y = '+f2(v.a)+'·'+f2(v.b)+'ˣ'},
+  in:function(v){return 'Gorizontal asimptota <b>y = 0</b>. Asos '+(v.b>1?'1 dan katta: funksiya tez o‘sadi':v.b<1?'1 dan kichik: funksiya so‘nadi':'1 ga teng: doimiy funksiya')+'. Oy bilan kesishish: <b>(0; '+f2(v.a)+')</b>.'}},
+ log:{n:'Logarifm',p:[['a','a',-4,4,1,.5],['h','h (siljish x)',-5,5,0,.5],['k','k (siljish y)',-5,5,0,.5]],
+  fn:function(v,x){return x-v.h>0?v.a*Math.log(x-v.h)+v.k:NaN},
+  fs:function(v){return 'y = '+f2(v.a)+'·ln(x '+sg(-v.h)+') '+sg(v.k)},
+  in:function(v){return 'Aniqlanish sohasi: <b>x > '+f2(v.h)+'</b>, vertikal asimptota <b>x = '+f2(v.h)+'</b>. Ildiz: <b>x = '+(v.a?f2(v.h+Math.exp(-v.k/v.a)):'—')+'</b>.'}},
+ hyp:{n:'Giperbola',p:[['k','k',-10,10,4,.5]],
+  fn:function(v,x){return x===0?NaN:v.k/x},
+  fs:function(v){return 'y = '+f2(v.k)+' / x'},
+  in:function(v){return 'Asimptotalar: <b>x = 0</b> va <b>y = 0</b>. Tarmoqlar '+(v.k>0?'I va III':'II va IV')+' choraklarda.'}}
+};
+var order=['lin','quad','sin','exp','log','hyp'],cur='quad',val={},xr=10,mx=null,hover=false;
+var sec=E('section','mx-sec nl fg');sec.setAttribute('aria-label','Funksiya grafigi studiyasi');
+sec.innerHTML='<div class="mx-h"><div><span class="mx-tag">Funksiya studiyasi</span><h2>Grafikni <i>o‘zingiz</i> chizing</h2></div><p>Funksiya turini tanlab parametrlarni o‘zgartiring: ildizlar, urinma va xossalar darhol ko‘rinadi. Grafik ustida kursorni yuriting.</p></div>'+
+'<div class="nl-box"><div class="nl-cv"><span class="tl">y = f(x)</span><div class="fg-zoom"><button type="button" data-z="in" aria-label="Yaqinlashtirish">+</button><button type="button" data-z="out" aria-label="Uzoqlashtirish">−</button></div><canvas role="img" aria-label="Tanlangan funksiya grafigi"></canvas></div>'+
+'<div class="nl-ctl"><div class="nl-tabs" role="tablist"></div><div class="nl-f" aria-live="polite"></div><div class="fg-info" aria-live="polite"></div><div class="nl-s"></div><div class="nl-row"><button type="button" data-a="rst">Boshlang‘ich qiymatlar</button><button type="button" data-a="rnd">Tasodifiy</button></div></div></div>';
+pf.parentNode.insertBefore(sec,pf.nextSibling);
+var cv=sec.querySelector('canvas'),ctx=cv.getContext('2d'),tabs=sec.querySelector('.nl-tabs'),fEl=sec.querySelector('.nl-f'),iEl=sec.querySelector('.fg-info'),sEl=sec.querySelector('.nl-s');
+tabs.innerHTML=order.map(function(k){return '<button type="button" role="tab" data-k="'+k+'" aria-selected="'+(k===cur)+'">'+F[k].n+'</button>'}).join('');
+function defaults(){val={};F[cur].p.forEach(function(p){val[p[0]]=p[4]})}
+function build(){var c=F[cur];
+  sEl.innerHTML=c.p.map(function(p){return '<label>'+p[1]+'<b id="gv-'+p[0]+'">'+f2(val[p[0]])+'</b><input type="range" data-p="'+p[0]+'" min="'+p[2]+'" max="'+p[3]+'" step="'+p[5]+'" value="'+val[p[0]]+'" aria-label="'+p[1]+'"></label>'}).join('');upd()}
+function upd(){var c=F[cur];fEl.textContent=c.fs(val);iEl.innerHTML=c.in(val)}
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-selected',x===b)});defaults();build()});
+sEl.addEventListener('input',function(e){var i=e.target;if(!i.dataset.p)return;val[i.dataset.p]=+i.value;sec.querySelector('#gv-'+i.dataset.p).textContent=f2(+i.value);upd()});
+sec.querySelector('.nl-row').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='rst'){defaults();build()}else{F[cur].p.forEach(function(p){var n=Math.round((p[2]+Math.random()*(p[3]-p[2]))/p[5])*p[5];val[p[0]]=Math.min(p[3],Math.max(p[2],+n.toFixed(2)))});build()}});
+sec.querySelector('.fg-zoom').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;xr=Math.min(40,Math.max(2.5,xr*(b.dataset.z==='in'?.7:1/.7)))});
+cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;hover=true});
+cv.addEventListener('pointerleave',function(){hover=false});
+function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(10,Math.round(r.width*d));cv.height=Math.max(10,Math.round(r.height*d))}
+window.addEventListener('resize',size);
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function nice(r){var e=Math.pow(10,Math.floor(Math.log10(r))),m=r/e;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*e}
+function draw(ts){
+  var W=cv.width,H=cv.height,u=W/(2*xr),cx=W/2,cy=H/2,c=F[cur],gold=css('--gold')||'#f2b84b',blue=css('--blue')||'#4f7cff',ink=css('--ink')||'#fff',line=css('--line')||'#444',mute=css('--mute')||'#999',dpr=W/Math.max(1,cv.getBoundingClientRect().width);
+  function X(x){return cx+x*u}function Y(y){return cy-y*u}
+  ctx.clearRect(0,0,W,H);ctx.font='italic '+(11*dpr)+'px Newsreader,Georgia,serif';ctx.textBaseline='top';
+  var st=nice(xr/4.5),x0=Math.ceil(-xr/st)*st;
+  ctx.lineWidth=1;ctx.strokeStyle=line;ctx.fillStyle=mute;ctx.globalAlpha=.55;
+  for(var gx=x0;gx<=xr+1e-9;gx+=st){ctx.beginPath();ctx.moveTo(X(gx),0);ctx.lineTo(X(gx),H);ctx.stroke()}
+  for(var gy=x0;gy<=xr+1e-9;gy+=st){ctx.beginPath();ctx.moveTo(0,Y(gy));ctx.lineTo(W,Y(gy));ctx.stroke()}
+  ctx.globalAlpha=1;ctx.strokeStyle=mute;ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  ctx.fillStyle=mute;for(var tx=x0;tx<=xr+1e-9;tx+=st){if(Math.abs(tx)<1e-9)continue;ctx.fillText(f2(tx),X(tx)+3*dpr,cy+4*dpr);ctx.fillText(f2(tx),cx+5*dpr,Y(tx)+2*dpr)}
+  /* grafik */
+  ctx.strokeStyle=blue;ctx.lineWidth=3*dpr;ctx.lineJoin='round';ctx.beginPath();var pen=false,py=0,zs=[],prev=null;
+  for(var px=0;px<=W;px+=1){var x=(px-cx)/u,y=c.fn(val,x);
+    if(!isFinite(y)||Math.abs(Y(y)-cy)>H*6){pen=false;prev=null;continue}
+    var sy=Y(y);if(pen&&Math.abs(sy-py)>H*1.2)pen=false;
+    pen?ctx.lineTo(px,sy):ctx.moveTo(px,sy);
+    if(prev!==null&&pen&&((prev<0&&y>=0)||(prev>0&&y<=0))&&Math.abs(y-prev)<u*2){var t=prev/(prev-y);zs.push((px-1+t-cx)/u)}
+    prev=y;py=sy;pen=true}
+  ctx.stroke();
+  /* nollar */
+  ctx.strokeStyle=gold;ctx.fillStyle=css('--bg2')||'#fff';ctx.lineWidth=2.4*dpr;zs.slice(0,8).forEach(function(z){ctx.beginPath();ctx.arc(X(z),cy,5*dpr,0,6.2832);ctx.fill();ctx.stroke()});
+  /* urinma */
+  var hx;if(hover&&mx!==null)hx=(mx*2-1)*xr;else hx=reduce?0:Math.sin((ts||0)/2600)*xr*.6;
+  var hy=c.fn(val,hx);
+  if(isFinite(hy)&&Math.abs(hy)<xr*4){var h=1e-4,d=(c.fn(val,hx+h)-c.fn(val,hx-h))/(2*h);
+    if(isFinite(d)&&Math.abs(d)<1e4){ctx.strokeStyle=gold;ctx.lineWidth=1.8*dpr;ctx.setLineDash([6*dpr,5*dpr]);ctx.beginPath();ctx.moveTo(X(hx-xr),Y(hy-d*xr));ctx.lineTo(X(hx+xr),Y(hy+d*xr));ctx.stroke();ctx.setLineDash([])}
+    ctx.fillStyle=gold;ctx.beginPath();ctx.arc(X(hx),Y(hy),6*dpr,0,6.2832);ctx.fill();ctx.strokeStyle=css('--bg2')||'#fff';ctx.lineWidth=2*dpr;ctx.stroke();
+    var tx2='x = '+f2(hx)+'   f(x) = '+f2(hy)+'   f′(x) ≈ '+f2(isFinite(d)?d:0);ctx.font='italic 600 '+(14*dpr)+'px Newsreader,Georgia,serif';var tw=ctx.measureText(tx2).width+20*dpr;
+    ctx.fillStyle=css('--bg2')||'#fff';ctx.globalAlpha=.92;ctx.fillRect(12*dpr,H-40*dpr,tw,28*dpr);ctx.globalAlpha=1;ctx.strokeStyle=line;ctx.lineWidth=1;ctx.strokeRect(12*dpr,H-40*dpr,tw,28*dpr);
+    ctx.fillStyle=ink;ctx.textBaseline='middle';ctx.fillText(tx2,22*dpr,H-26*dpr);ctx.textBaseline='top'}
+}
+var vis=false;
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(sec);else vis=true;
+function loop(ts){requestAnimationFrame(loop);if(!vis||!home.classList.contains('active'))return;draw(ts)}
+defaults();build();size();setTimeout(size,400);requestAnimationFrame(loop);
 })();
 </script>
 </body>
