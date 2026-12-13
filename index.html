@@ -2522,7 +2522,7 @@ var STAGES=[
  ['↻','Refleksiya','Tahlil va xulosa','Xatolar tahlil qilinadi, yangi maqsadlar qo‘yiladi va sikl yuqori darajada takrorlanadi.','Men nimani o‘rgandim va keyingi qadam nima?','test','NATIJALARNI KO‘RISH']];
 var cyc=E('section','mx-sec mx-rv'); cyc.id='mx-cycle';
 cyc.innerHTML='<div class="mx-h"><div><span class="mx-tag">Metodika</span><h2>O‘quv sikli: <i>6 bosqich</i></h2></div><p>Muammoli o‘qitish va faol o‘rganish tamoyiliga asoslangan ketma-ketlik. Bosqichni tanlang.</p></div>'+
-'<div class="mx-card mx-cycle"><div class="mx-flow" id="mx-flow">'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s[0]+'</b>'+s[1]+'</button>';}).join('')+'</div>'+
+'<div class="mx-card mx-cycle"><div class="mx-flow" id="mx-flow">'+'<svg class="mx-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33"/></svg><div class="mx-hub"><strong>AXIOMATRIX</strong><em>O‘QUV SIKLI</em><span>6 bosqich</span></div>'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+s[1]+'</span></button>';}).join('')+'</div>'+'<div class="mx-pills" id="mx-pills">'+STAGES.map(function(s,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'. '+s[1]+'</button>';}).join('')+'</div>'+
 '<div class="mx-detail" aria-live="polite"><div><h4 id="mx-dt"></h4><p id="mx-dp"></p><span class="q" id="mx-dq"></span></div><button type="button" class="mx-go" id="mx-dg"></button></div></div>';
 /* ---------- 3. BLOOM ---------- */
 var BL=[
@@ -2622,12 +2622,14 @@ var cur=0, auto=null, flow=$('#mx-flow');
 function setStage(i,user){
   cur=i; var bs=flow.querySelectorAll('button');
   [].forEach.call(bs,function(b,k){b.classList.toggle('on',k===i); b.classList.toggle('past',k<i);});
+  [].forEach.call(document.querySelectorAll('#mx-pills button'),function(b,k){b.classList.toggle('on',k===i);});
   flow.style.setProperty('--p',i/(STAGES.length-1));
   var s=STAGES[i]; $('#mx-dt').textContent=(i+1)+'. '+s[1]+' — '+s[2]; $('#mx-dp').textContent=s[3]; $('#mx-dq').textContent='Savol: '+s[4];
   var g=$('#mx-dg'); g.textContent=s[6]; g.setAttribute('data-go',s[5]);
   if(user&&auto){clearInterval(auto);auto=null;}
 }
 flow.addEventListener('click',function(e){var b=e.target.closest('button[data-i]'); if(b) setStage(+b.dataset.i,true);});
+$('#mx-pills').addEventListener('click',function(e){var b=e.target.closest('button[data-i]'); if(b) setStage(+b.dataset.i,true);});
 setStage(0);
 if(!reduce) auto=setInterval(function(){ if(!home.classList.contains('active')||document.hidden) return; setStage((cur+1)%STAGES.length); },5000);
 
@@ -3041,6 +3043,51 @@ html body .mk-card:hover,html body .ai-tile:hover{border-color:var(--gold);trans
 .fg-info{padding:.7rem 1rem;border:1px dashed var(--gold);border-radius:12px;font:500 .93rem/1.6 var(--sans);min-height:4.2rem;color:var(--ink)}
 .fg-info b{color:var(--gold)}
 </style>
+<style id="axiomatrix-modules-circle">
+/* Bosh sahifadagi 5 modul — individual dizayn (I–V, doira ikonka, sarlavha, tavsif) */
+html body #home .actions{background:color-mix(in srgb,var(--gold) 9%,var(--bg));border-radius:26px;padding:clamp(10px,1.6vw,18px);gap:clamp(8px,1.2vw,14px)}
+html body #home .actions .btn,html body #home .actions .btn.alt{align-items:center;justify-content:center;text-align:center;gap:.5rem;min-height:10.5rem;padding:1.1rem 1rem 1.2rem;border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);background:var(--bg2);box-shadow:0 1px 0 rgba(0,0,0,.03);font:800 .82rem/1.25 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+html body #home .actions .btn:nth-child(n)::before{content:none!important;display:none!important}
+html body #home .actions .btn .mxi{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:color-mix(in srgb,var(--gold) 15%,var(--bg2));color:var(--gold);margin:.1rem 0 .15rem;transition:transform .25s}
+html body #home .actions .btn:hover .mxi{transform:scale(1.08)}
+html body #home .actions .btn::after{font:500 .8rem/1.4 var(--sans);text-transform:none;letter-spacing:0;color:var(--mute)}
+html body #home .actions .btn:nth-child(1)::after{content:"Nazariy bilimlar"}
+html body #home .actions .btn:nth-child(2)::after{content:"Interaktiv laboratoriya"}
+html body #home .actions .btn:nth-child(3)::after{content:"Sun’iy intellekt"}
+html body #home .actions .btn:nth-child(4)::after{content:"Diagnostika va baholash"}
+html body #home .actions .btn:nth-child(5)::after{content:"Pedagogik va metodik resurslar"}
+</style>
+<style id="axiomatrix-cycle-circle">
+/* Shior (bosh sahifa) */
+.hx-slogan{margin:-.35rem 0 0;font:italic 600 clamp(1.15rem,2.2vw,1.6rem)/1.3 var(--serif);color:var(--gold);letter-spacing:.01em}
+@media (max-width:900px){.hx-slogan{text-align:center;align-self:center}}
+/* O‘quv sikli — doiraviy model */
+html body .mx-flow{display:block;position:relative;container-type:inline-size;width:min(100%,560px);aspect-ratio:1;margin:0 auto;padding:0;gap:0}
+html body .mx-flow::before,html body .mx-flow::after{display:none}
+.mx-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mx-ring circle{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round}
+.mx-hub{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg2);border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw;box-shadow:0 8px 30px -14px rgba(0,0,0,.35)}
+.mx-hub strong{font:700 4.6cqw/1 var(--serif);color:var(--ink);letter-spacing:.01em}
+.mx-hub em{font:600 3cqw/1 var(--sans,var(--mf-font));font-style:normal;color:var(--gold);letter-spacing:.06em}
+.mx-hub span{font:600 3.4cqw/1 var(--sans,var(--mf-font));color:var(--mute)}
+html body .mx-flow button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:14cqw;height:14cqw;padding:0;gap:0;display:block;color:var(--ink);z-index:2}
+html body .mx-flow button:nth-of-type(1){--x:50%;--y:17%}
+html body .mx-flow button:nth-of-type(2){--x:78.6%;--y:33.5%}
+html body .mx-flow button:nth-of-type(3){--x:78.6%;--y:66.5%}
+html body .mx-flow button:nth-of-type(4){--x:50%;--y:83%}
+html body .mx-flow button:nth-of-type(5){--x:21.4%;--y:66.5%}
+html body .mx-flow button:nth-of-type(6){--x:21.4%;--y:33.5%}
+html body .mx-flow button b{position:absolute;inset:0;width:auto;height:auto;border-radius:50%;display:grid;place-items:center;background:#162a4d;color:#fff;border:1.2cqw solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 16px -8px rgba(0,0,0,.45);font:700 5.6cqw/1 var(--sans,var(--mf-font));transition:background .3s,transform .3s}
+html body .mx-flow button.past b{background:#162a4d;color:#fff}
+html body .mx-flow button.on b,html body .mx-flow button:hover b{background:var(--gold);color:#fff;border-color:#fff;transform:scale(1.08);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 20px -8px var(--gold)}
+.mx-flow button span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 max(10px,3.3cqw)/1.1 var(--sans,var(--mf-font));color:var(--ink);top:calc(100% + 1cqw)}
+.mx-flow button:nth-of-type(1) span{top:auto;bottom:calc(100% + 1cqw)}
+.mx-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.mx-pills button{appearance:none;cursor:pointer;border:1px solid var(--mf-glass-line);background:transparent;color:var(--mute);border-radius:999px;padding:7px 10px;font:600 12px/1.2 var(--mf-font);transition:.2s}
+.mx-pills button:hover{border-color:var(--gold);color:var(--ink)}
+.mx-pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){.mx-pills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <script id="axiomatrix-ref-hero">
 (function(){'use strict';
 var home=document.getElementById('home');if(!home)return;
@@ -3049,7 +3096,7 @@ if(!title||!actions)return;
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 /* HERO */
 var hero=E('div','hx-hero'),left=E('div','hx-left'),art=E('div','hx-art');
-[eb,title,sub].forEach(function(n){if(n)left.appendChild(n)});
+[eb,title,E('p','hx-slogan','Matematika — tafakkur.'),sub].forEach(function(n){if(n)left.appendChild(n)});
 left.appendChild(E('p','hx-tag','<span>Matematika</span><span>Metodika</span><span>Sun’iy intellekt</span>'));
 if(name)left.appendChild(name);
 var cta=E('div','hx-cta','<button type="button" class="p" data-go="maruza">Ma’ruzalarni boshlash</button><button type="button" class="s" data-go="metod">Metodik markaz</button>');
@@ -3066,6 +3113,16 @@ s+='</g><line class="axis" x1="10" y1="200" x2="390" y2="200"/><line class="axis
 art.innerHTML=s;
 hero.appendChild(left);hero.appendChild(art);
 actions.parentNode.insertBefore(hero,actions);
+/* modul kartalari: doira ichidagi ikonka */
+var MXI=['<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>'];
+[].forEach.call(actions.querySelectorAll('.btn'),function(b,i){
+ if(b.querySelector('.mxi')||!MXI[i])return;
+ b.insertBefore(E('span','mxi','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MXI[i]+'</svg>'),b.firstChild);
+});
 /* kartalar uchun yorug'lik nuri */
 function glow(el){if(el.querySelector('.hx-glow'))return;el.appendChild(E('span','hx-glow'));
  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var g=el.querySelector('.hx-glow');g.style.setProperty('--gx',(e.clientX-r.left)+'px');g.style.setProperty('--gy',(e.clientY-r.top)+'px')})}
