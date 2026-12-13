@@ -2817,5 +2817,103 @@ if(location.hash==='#metod') showFrame('metod');
 })();
 </script>
 
+<style id="axiomatrix-ref-design">
+/* ===== AXIOMATRIX · REFERENCE DESIGN (innocode.uz / intellektuallitsey.uz uslubi) =====
+   Faqat vizual qatlam: matn, ma'lumot, id, class va skriptlarga tegilmagan. */
+:root{--mf-head:var(--serif);--mf-font:var(--sans);
+  --mf-card:var(--bg2);--mf-card2:var(--bg2);--mf-glass-line:var(--line);
+  --mf-shadow:0 18px 36px -26px rgba(10,18,36,.45)}
+:root[data-theme=dark]{--mf-shadow:0 18px 36px -24px rgba(0,0,0,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mf-shadow:0 18px 36px -24px rgba(0,0,0,.8)}}
+/* tinch fon: yorug'lik dog'lari va canvas o'chiriladi, faqat to'r va yumshoq nur qoladi */
+.mf-glow{display:none!important}
+html body #home>.mf-bg{opacity:.22}
+html body .glyphs{opacity:.2}
+html body .glyphs span{animation:none!important}
+html body .bg{opacity:.5}
+/* yuqori panel */
+html body .mf-nav{height:68px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);animation:none}
+.mf-brand{font:700 1.4rem/1 var(--serif);letter-spacing:-.01em;gap:.7rem}
+.mf-brand .x{color:var(--gold);font-style:italic}
+.mf-orb{width:2.2rem;height:2.2rem;border-radius:10px;background:var(--bg2);box-shadow:none;border:1px solid var(--gold);display:grid;place-items:center}
+.mf-orb::before{content:"∑";position:static;inset:auto;border:0;border-radius:0;transform:none;font:italic 700 1.2rem/1 var(--serif);color:var(--gold)}
+.mf-orb::after{display:none}
+.mf-link{font:600 .92rem/1 var(--sans);letter-spacing:0;text-transform:none;padding:.55rem .85rem}
+.mf-link:hover,.mf-link:focus-visible{background:var(--soft,color-mix(in srgb,var(--ink) 8%,transparent));color:var(--ink)}
+html body .theme{background:var(--bg2);border-color:var(--line)}
+/* hero */
+.mf-eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:0;border:0;background:none;border-radius:0;font:700 .78rem/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
+.mf-eyebrow::before{content:"";width:1.8rem;height:1px;background:var(--gold)}
+html body #home .title{font:700 clamp(3rem,10vw,7rem)/.98 var(--serif);letter-spacing:-.025em;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--ink);filter:none}
+html body #home .title .x{-webkit-text-fill-color:var(--gold);color:var(--gold);font-style:italic}
+.mf-sub{font:500 clamp(1.05rem,1.8vw,1.3rem)/1.6 var(--serif);font-style:italic;color:var(--mute)}
+.mf-sub b{font-style:normal;color:var(--gold);font-weight:700}
+html body #home .rule{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+html body #home .name{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2);border-radius:18px;box-shadow:none;font:500 clamp(1rem,1.8vw,1.15rem)/1.6 var(--serif);color:var(--mute)}
+html body #home .name::before{background:var(--gold)}
+html body #home .name b{font:700 clamp(1.15rem,2.2vw,1.45rem)/1.3 var(--serif);color:var(--ink)}
+/* asosiy bo'limlar: I–V rim raqamli kartalar (3 + 2) */
+html body #home .actions{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem;counter-reset:rn}
+html body #home .actions .btn:nth-child(-n+3){grid-column:span 2}
+html body #home .actions .btn:nth-child(n+4){grid-column:span 3}
+html body #home .actions .btn,html body #home .actions .btn.alt{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.35rem;min-height:9.5rem;padding:1.4rem 1.5rem;border-radius:20px;
+  background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);box-shadow:none;transform:none!important;
+  font:700 1.02rem/1.25 var(--sans);letter-spacing:.04em;color:var(--ink);animation:none}
+html body #home .actions .btn::before{content:none!important}
+html body #home .actions .btn::before,html body #home .actions .btn:nth-child(n)::before{display:block;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;font:italic 700 2.3rem/1 var(--serif);color:var(--gold);margin-bottom:.5rem;transform:none}
+html body #home .actions .btn:nth-child(1)::before{content:"I"!important}
+html body #home .actions .btn:nth-child(2)::before{content:"II"!important;font-size:2.3rem}
+html body #home .actions .btn:nth-child(3)::before{content:"III"!important}
+html body #home .actions .btn:nth-child(4)::before{content:"IV"!important}
+html body #home .actions .btn:nth-child(5)::before{content:"V"!important}
+html body #home .actions .btn::after{display:block;margin:0;color:var(--mute);font:500 .9rem/1.45 var(--sans);letter-spacing:0}
+html body #home .actions .btn:nth-child(5)::after{content:"PISA, diagnostika, dars ishlanmasi, lug‘at";}
+html body #home .actions .btn:hover,html body #home .actions .btn.alt:hover{background:var(--bg2);color:var(--ink);transform:translateY(-5px)!important;border-color:var(--gold);box-shadow:0 22px 40px -26px rgba(10,18,36,.55)}
+@media (max-width:1000px){html body #home .actions{grid-template-columns:repeat(2,minmax(0,1fr))}html body #home .actions .btn:nth-child(n){grid-column:auto}html body #home .actions .btn:nth-child(5){grid-column:1/-1}}
+@media (max-width:560px){html body #home .actions{grid-template-columns:1fr}html body #home .actions .btn:nth-child(n){grid-column:auto;min-height:7.5rem}}
+/* bosh sahifa bo'limlari (§ yorliqlari, serif sarlavhalar) */
+.mx-tag{display:flex;align-items:center;gap:.6rem;font:700 .78rem/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
+.mx-tag::before{content:"§";font:italic 700 1rem/1 var(--serif);letter-spacing:0}
+.mx-h h2{font:700 clamp(1.9rem,4vw,3rem)/1.08 var(--serif);letter-spacing:-.015em}
+.mx-h h2 i{font-style:italic;color:var(--gold)}
+.mx-h p{font:500 1.05rem/1.6 var(--serif);color:var(--mute)}
+.mx-card{border-radius:20px;background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.mx-card:hover{border-color:var(--gold)}
+.mx-stat::after{display:none}
+.mx-stat .ic{background:none;box-shadow:none;color:var(--gold);font:italic 700 1.7rem/1 var(--serif);width:auto;height:auto;justify-content:start}
+.mx-stat .n{font:700 clamp(2.2rem,4vw,3.2rem)/1 var(--serif);color:var(--ink)}
+.mx-stat .l{font:600 .85rem/1.4 var(--sans);letter-spacing:0}
+.mx-stat .live{font-size:.62rem}
+.mx-panel h3,.mx-bl h3,.mx-detail h4,.mx-pr h4{font-family:var(--serif)}
+.mx-row .fi,.mx-row:nth-child(3n+2) .fi,.mx-row:nth-child(3n+3) .fi{background:linear-gradient(90deg,var(--blue),var(--gold))}
+.mx-flow button b{font:italic 700 1.2rem var(--serif)}
+.mx-flow button.past b{background:var(--blue)}
+.mx-detail{background:var(--soft,color-mix(in srgb,var(--ink) 5%,transparent))}
+.mx-go,.mx-btn2.pr{background:var(--blue);box-shadow:none;border-radius:12px;font-family:var(--sans)}
+.mx-go:hover,.mx-btn2.pr:hover{background:var(--blue2)}
+.mx-pyr button{border-radius:12px;font-family:var(--sans)}
+.mx-bl li{font-family:var(--sans)}
+.mx-pq .tx{font-family:var(--serif)}
+.mx-week span.d{background:var(--blue)}
+.mx-pr .em{font:italic 700 1.9rem/1 var(--serif);color:var(--gold)}
+.mx-meth{background:var(--soft,color-mix(in srgb,var(--blue) 8%,transparent));border-color:var(--line)}
+/* ichki sahifalar */
+html body .page:not(#test):not(#home) .page-title,html body #test .page-title{font:700 clamp(2.1rem,6vw,3.8rem)/1.08 var(--serif);letter-spacing:-.01em;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--ink);padding-bottom:1.4rem}
+html body #lecture .page-title{font-size:clamp(1.3rem,3.4vw,2.2rem)}
+html body .page:not(#test):not(#home) .page-title::after{width:5rem;height:1px;background:var(--gold);bottom:.5rem}
+html body .back{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;font:600 .92rem var(--sans);letter-spacing:0}
+html body .grid .card{border-radius:20px;box-shadow:0 14px 30px -22px rgba(10,18,36,.5);animation:none}
+html body .grid .card:hover{box-shadow:0 22px 40px -22px rgba(10,18,36,.6);border-color:var(--gold)}
+html body .num{font:italic 700 1rem var(--serif)}
+html body .text-card,html body .empty,html body .ai-card,html body .ai-tile{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:18px}
+html body .ai-tabs button[aria-selected=true],html body .ai-btn{background:var(--blue);box-shadow:none}
+html body .ai-btn:hover{background:var(--blue2)}
+html body .ai-btn.ghost{background:transparent}
+.mk-card{border-radius:18px}
+.mk-intro,.ai-intro{font-family:var(--serif)}
+html body .btn{border-radius:14px}
+@media (max-width:560px){.mf-eyebrow{text-align:center;justify-content:center}.mf-eyebrow::before{display:none}}
+</style>
 </body>
 </html>
