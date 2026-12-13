@@ -3100,30 +3100,38 @@ html body #home .hx-left .name em{background-image:linear-gradient(90deg,#6a1fc9
 :root[data-theme=dark] #home .hx-left .name em{background-image:linear-gradient(90deg,#b58cff,#f472b6)}
 </style>
 <style id="axiomatrix-slogan-colors">
-/* Sahifadagi boshqa sarlavhalar va yorliqlar — shior gradiyent ranglarida */
-.sgx{width:fit-content;max-width:100%;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* Barcha sarlavhalar — shior gradiyent ranglarida */
+.sgx{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important}
+.sgx.sgx-fit{width:fit-content;max-width:100%}
+.sgx *{-webkit-text-fill-color:transparent!important;color:transparent!important;background:none!important;text-shadow:none!important;animation:none!important}
 .sgx1{background-image:linear-gradient(90deg,#0a35d8,#0a7bd0)!important}
 .sgx2{background-image:linear-gradient(90deg,#6a1fc9,#c2308f)!important}
 .sgx3{background-image:linear-gradient(90deg,#0a7f86,#0a6fe0)!important}
-.page-title.sgx{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff)}
-:root[data-theme=dark] .sgx1{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)!important}
-:root[data-theme=dark] .sgx2{background-image:linear-gradient(90deg,#b58cff,#f472b6)!important}
-:root[data-theme=dark] .sgx3{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)!important}
-:root[data-theme=dark] .page-title.sgx{filter:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sgx1{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)!important}:root:not([data-theme=light]) .sgx2{background-image:linear-gradient(90deg,#b58cff,#f472b6)!important}:root:not([data-theme=light]) .sgx3{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)!important}:root:not([data-theme=light]) .page-title.sgx{filter:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hx-slogan .sl{filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}:root:not([data-theme=light]) .hx-slogan .sl1{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)}:root:not([data-theme=light]) .hx-slogan .sl2{background-image:linear-gradient(90deg,#b58cff,#f472b6)}:root:not([data-theme=light]) .hx-slogan .sl3{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)}}
+html body #home .hx-left .title .x{padding-right:.12em;margin-right:-.12em}
+/* to‘q fon ustida — shiorning tungi ranglari */
+.sgx1.sgx-d{background-image:linear-gradient(90deg,#6aa0ff,#38bdf8)!important}
+.sgx2.sgx-d{background-image:linear-gradient(90deg,#b58cff,#f472b6)!important}
+.sgx3.sgx-d{background-image:linear-gradient(90deg,#2dd4bf,#60a5fa)!important}
 </style>
 <script id="axiomatrix-slogan-colors-js">
 (function(){
- var SEL='.page:not(#test) .page-title,.mx-tag,.hx-left .mf-eyebrow,.mx-panel h3,.mx-bl h3,.mx-detail h4,.mx-pr h4,.page:not(#test) .mk-tag,.page:not(#test) h2:not(.page-title):not(.sg),.page:not(#test) h3,.page:not(#test) h4,.page:not(#test) h5';
- function apply(){var n=0;[].forEach.call(document.querySelectorAll(SEL),function(e){
-  if(e.tagName==='H2'&&e.closest('.mx-h'))return;
-  if(!e.classList.contains('sgx')){e.classList.add('sgx','sgx'+(n%3+1));
-   var cs=getComputedStyle(e),pt=getComputedStyle(e.parentNode).textAlign;
-   if(cs.textAlign==='center'||pt==='center'){e.style.marginLeft='auto';e.style.marginRight='auto';}}
-  n++;});}
+ var SEL='h1:not(.title),h2,h3,h4,h5,h6,.mx-tag,.mk-tag,.hx-left .mf-eyebrow,.ax-title,.oma-title,.gstr-title,.ax-section-title';
+ /* sarlavhaning asl rangi och bo‘lsa, u to‘q fonda turibdi */
+ function light(c){var m=c.match(/[\d.]+/g);if(!m)return false;var k=c.indexOf('color(')===0?255:1;return (0.299*m[0]+0.587*m[1]+0.114*m[2])*k>140}
+ function apply(){[].forEach.call(document.querySelectorAll(SEL),function(e,n){
+  if(e.classList.contains('sgx'))return;
+  var cs=getComputedStyle(e),dark=light(cs.color)||!!e.closest('#test'),center=cs.textAlign==='center',block=cs.display==='block';
+  e.classList.add('sgx','sgx'+(n%3+1));
+  if(dark)e.classList.add('sgx-d');
+  if(block){e.classList.add('sgx-fit');if(center){e.style.marginLeft='auto';e.style.marginRight='auto';}}
+ });}
+ function reset(){[].forEach.call(document.querySelectorAll('.sgx'),function(e){e.classList.remove('sgx','sgx1','sgx2','sgx3','sgx-d','sgx-fit')});apply();}
  apply();document.addEventListener('DOMContentLoaded',apply);
  [300,1200,3000].forEach(function(t){setTimeout(apply,t)});
- try{new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});}catch(e){}
+ try{new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(){setTimeout(reset,400)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){setTimeout(reset,400)});}catch(e){}
 })();
 </script>
 <style id="axiomatrix-cycle-circle">
@@ -3471,5 +3479,12 @@ function loop(ts){requestAnimationFrame(loop);if(!vis||!home.classList.contains(
 defaults();build();size();setTimeout(size,400);requestAnimationFrame(loop);
 })();
 </script>
+<style id="axiomatrix-title-zumrad">
+/* AXIOMATRIX: zumrad — feruza, oltin X, hajmli soya */
+html body #home .hx-left .title{background:linear-gradient(100deg,#08737d,#009b8c 22%,#046a80 44%,#009b8c 64%,#006a80 82%,#078a88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;width:fit-content;max-width:100%;padding:0 .08em .08em 0;filter:drop-shadow(.045em .065em 0 rgba(70,140,170,.32))}
+html body #home .hx-left .title .x{background:linear-gradient(165deg,#f3d27e 8%,#cf9a35 45%,#99620f 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:none;padding-right:.12em;margin-right:-.12em}
+:root[data-theme=dark] body #home .hx-left .title{background-image:linear-gradient(100deg,#2dd4bf,#5eead4 22%,#22b8cf 44%,#5eead4 64%,#22b8cf 82%,#2dd4bf);filter:drop-shadow(.045em .065em 0 rgba(0,0,0,.5))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body #home .hx-left .title{background-image:linear-gradient(100deg,#2dd4bf,#5eead4 22%,#22b8cf 44%,#5eead4 64%,#22b8cf 82%,#2dd4bf);filter:drop-shadow(.045em .065em 0 rgba(0,0,0,.5))}}
+</style>
 </body>
 </html>
